@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صارحني - عبدالرحمن حامد</title>
+<style>
+:root{--bg:#f5f3ff;--card:#fff;--text:#1f1b3a;--muted:#6b6890;--accent:#6d4aff;--accent2:#a855f7;--border:#e2defa}
+@media (prefers-color-scheme:dark){:root{--bg:#14112a;--card:#1d1940;--text:#f1efff;--muted:#a9a5d1;--border:#332e66}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.card{width:100%;max-width:480px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 10px 40px rgba(109,74,255,.15)}
+.avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+h1{margin:0 0 4px;font-size:22px}
+p.sub{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.7}
+textarea{width:100%;min-height:150px;resize:vertical;padding:14px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--text);font:inherit;font-size:16px;line-height:1.7}
+textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.row{display:flex;justify-content:space-between;margin:6px 2px 14px;color:var(--muted);font-size:13px}
+button{width:100%;padding:14px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hp{position:absolute;left:-9999px;opacity:0}
+.msg{margin-top:14px;font-size:15px;min-height:22px}
+.ok{color:#16a34a}.err{color:#dc2626}
+.note{margin-top:16px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="avatar">💬</div>
+  <h1>صارحني</h1>
+  <p class="sub">ابعت لـ <b>عبدالرحمن حامد</b> رسالة من غير ما يعرف انت مين.<br>قول اللي نفسك تقوله بصراحة وبأدب 🤍</p>
+  <textarea id="text" maxlength="1000" placeholder="اكتب مصارحتك هنا..."></textarea>
+  <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="row"><span>مجهولة 100%</span><span id="count">0 / 1000</span></div>
+  <button id="send">إرسال</button>
+  <div class="msg" id="status" role="status"></div>
+  <div class="note">مش بنسجّل اسمك ولا رقمك ولا أي بيانات عنك.</div>
+</main>
+<script>
+// حط هنا رابط الـ Web App بتاع Google Apps Script بعد النشر
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8ZeBKBT2xvj61QQb8FQt_l3jAJAwD1U7jxkA4kOehH3Yq8htQf3UWtUHV3x3XuK2lnQ/exec";
+
+const $ = id => document.getElementById(id);
+const text = $("text"), btn = $("send"), status = $("status");
+
+text.addEventListener("input", () => { $("count").textContent = text.value.length + " / 1000"; });
+
+btn.addEventListener("click", async () => {
+  const msg = text.value.trim();
+  status.className = "msg";
+  if (msg.length < 3) { status.textContent = "اكتب رسالة الأول 🙂"; status.classList.add("err"); return; }
+  if (SCRIPT_URL.startsWith("PASTE")) { status.textContent = "الموقع لسه متظبطش (رابط الاستلام ناقص)."; status.classList.add("err"); return; }
+  if (Date.now() - (Number(sessionStorage.getItem("last")) || 0) < 15000) {
+    status.textContent = "استنى شوية قبل ما تبعت رسالة تانية."; status.classList.add("err"); return;
+  }
+  btn.disabled = true; status.textContent = "بيتبعت...";
+  try {
+    const body = new URLSearchParams({ message: msg, website: $("website").value });
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
+    try { sessionStorage.setItem("last", Date.now()); } catch (e) {}
+    text.value = ""; $("count").textContent = "0 / 1000";
+    status.textContent = "اتبعتت ✅ شكرًا على صراحتك!"; status.classList.add("ok");
+  } catch (e) {
+    status.textContent = "حصلت مشكلة، جرب تاني."; status.classList.add("err");
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
