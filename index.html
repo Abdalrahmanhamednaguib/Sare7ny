@@ -8,6 +8,7 @@
 :root{--bg:#f5f3ff;--card:#fff;--text:#1f1b3a;--muted:#6b6890;--accent:#6d4aff;--accent2:#a855f7;--border:#e2defa}
 @media (prefers-color-scheme:dark){:root{--bg:#14112a;--card:#1d1940;--text:#f1efff;--muted:#a9a5d1;--border:#332e66}}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 .card{width:100%;max-width:480px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 10px 40px rgba(109,74,255,.15)}
 .avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
@@ -18,7 +19,7 @@ textarea:focus{outline:2px solid var(--accent);border-color:transparent}
 .row{display:flex;justify-content:space-between;margin:6px 2px 14px;color:var(--muted);font-size:13px}
 button{width:100%;padding:14px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
 button:disabled{opacity:.5;cursor:not-allowed}
-.hp{position:absolute;left:-9999px;opacity:0}
+.hp{position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;border:0;padding:0}
 .msg{margin-top:14px;font-size:15px;min-height:22px}
 .ok{color:#16a34a}.err{color:#dc2626}
 .note{margin-top:16px;font-size:12px;color:var(--muted)}
